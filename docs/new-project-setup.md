@@ -88,7 +88,7 @@ flowchart TD
         C --> D["3 · Generate a GitHub PAT<br/><i>fine-grained</i>"]
     end
     subgraph ADO["Azure DevOps — Enate Internal"]
-        E["4 · Create the ADO project<br/><i>Git · Enate Agile</i>"] --> F["5 · Generate an ADO PAT"]
+        E["4 · Create the ADO project<br/><i>Git · Enate Agentic Agile</i>"] --> F["5 · Generate an ADO PAT"]
     end
     subgraph CLAUDE["Claude — wire it together"]
         G["6 · Connect &amp; tune the<br/>ADO connector permissions"] --> H["7 · Add Enate skills +<br/>run /init-repo"]
@@ -113,12 +113,13 @@ The three bands map to the three tools you touch, in order: **GitHub → Azure D
 2. Give it a name that matches the product. Keep the rest at defaults for now; the Factory files
    get generated later by `/init-repo`.
 
-> 📸 **Screenshot:** the new-repo form with the name filled in.
-> *Capture from: GitHub → New repository. (This phase is just before the recording starts.)*
-> `docs/images/new-project-setup/00-create-repo.png`
+![The freshly created WeatherPOC2 repository](images/new-project-setup/00-create-repo.png)
+*The new `DeekAaron/WeatherPOC2` repo, moments after creation — a single initial commit and a
+bare README.*
 
-> ⚠️ **Gotcha.** This step happened *before* the recorded walkthrough began, so there's no video
-> frame for it — it's a standard "New repository". Nothing Factory-specific here yet.
+> ⚠️ **Gotcha.** The actual "New repository" form happened *before* the recorded walkthrough
+> began, so the shot above is the repo immediately after creation. It's a standard GitHub
+> "New repository" — nothing Factory-specific here yet.
 
 ---
 
@@ -141,10 +142,14 @@ The three bands map to the three tools you touch, in order: **GitHub → Azure D
    - ☑ **Block force pushes** *(usually already on — leave it)*
 8. **Save changes.**
 
-> 📸 **Screenshot:** the completed "Protect Main" ruleset showing enforcement Active, target =
-> default branch, and the four ticked rules.
-> *Capture from: repo → Settings → Rules → Rulesets → Protect Main. Recording ≈ 00:21–01:50.*
-> `docs/images/new-project-setup/01-branch-ruleset.png`
+![The Protect Main ruleset header — name, Active, target = default branch](images/new-project-setup/01-branch-ruleset.png)
+*The ruleset header: name `ProtectMain`, Enforcement status **Active**, empty bypass list, and
+target = **Default** branch.*
+
+![The four branch rules ticked](images/new-project-setup/01b-branch-rules.png)
+*The branch rules, scrolled down: **Restrict deletions**, **Require linear history**, **Require a
+pull request before merging**, and **Block force pushes** all ticked. (Required approvals is left
+at 0 here — see the callout below on also requiring the `ci` check.)*
 
 > ✅ **Factory standard — also require the `ci` check.** This repo ships a CI workflow whose job
 > is named **`ci`** (secret-scanning with gitleaks, Actions pinned by SHA — see
@@ -172,10 +177,10 @@ The three bands map to the three tools you touch, in order: **GitHub → Azure D
 3. In the **Select repositories** dropdown, choose your **new repo** (`WeatherPOC2`).
 4. **Save.** GitHub confirms the App now has access; you'll be redirected back toward Claude.
 
-> 📸 **Screenshot:** the App's "Repository access" panel with *Only select repositories* → your
-> repo selected.
-> *Capture from: github.com/apps/claude → Configure → Repository access. Recording ≈ 03:40–05:00.*
-> `docs/images/new-project-setup/02-app-repo-access.png`
+![The Claude App permissions and repository-access panel](images/new-project-setup/02-app-repo-access.png)
+*The App's granted **Permissions** (read/write to code, PRs, issues, workflows and more) and
+**Repository access** set to *Only select repositories* — here `WeatherPOC2` (and `WthrPOC`) are
+selected. Hit **Save**.*
 
 > ⚠️ **Gotcha.** This is the **App install/permission** — it is *not* the PAT (that's next).
 > They're easy to conflate because both are "giving Claude access to GitHub". You need both.
@@ -203,11 +208,14 @@ The three bands map to the three tools you touch, in order: **GitHub → Azure D
 6. **Generate token.** **Copy it immediately** and store it in your password manager. If you had
    one saved before, **override** it with this new value.
 
-> 📸 **Screenshot:** the permissions panel showing Contents / Metadata / Pull requests /
-> Workflows at Read-and-write (capture *before* you generate, so the token value is not on
-> screen).
-> *Capture from: Settings → Personal access tokens → your token. Recording ≈ 05:20–06:50.*
-> `docs/images/new-project-setup/03-github-pat-permissions.png`
+![The new fine-grained PAT form](images/new-project-setup/03a-github-pat-form.png)
+*Creating the token: give it a name, set **Resource owner** to your account, and **Repository
+access** to *Only select repositories* → your repo.*
+
+![Setting the PAT repository permissions](images/new-project-setup/03-github-pat-permissions.png)
+*The **Permissions** section — **Contents** and **Metadata** (Metadata is *Required* and added
+automatically); use **Add permissions** to include **Pull requests** and **Workflows**, each set
+to **Read and write**.*
 
 > ⚠️ **Gotcha — the token shows once.** GitHub displays the token value a single time. Copy it
 > then. If you miss it, don't panic — just **regenerate** (same screen); it mints a fresh value.
@@ -219,8 +227,8 @@ The three bands map to the three tools you touch, in order: **GitHub → Azure D
 ## Phase 4 · Create the Azure DevOps project (Enate Internal)
 
 > **Why.** The ADO project is where the Factory's **work items** live — the Features and Stories
-> that drive the build. It must sit in the **Enate Internal** org and use the **Enate Agile**
-> work-item process so the Feature/Story shapes are right.
+> that drive the build. It must sit in the **Enate Internal** org and use the **Enate Agentic
+> Agile** work-item process so the Feature/Story shapes are right.
 
 1. Open **Azure DevOps** (`dev.azure.com`).
 2. In the org switcher (left / top bar), select the **Enate Internal** organisation.
@@ -230,13 +238,14 @@ The three bands map to the three tools you touch, in order: **GitHub → Azure D
 4. **Name** it for your product (e.g. `WeatherPOC2`). The name itself is flexible.
 5. Expand **Advanced** and confirm:
    - **Version control:** **Git**
-   - **Work item process:** **Enate Agile** *(this template gives you the Feature → Story
+   - **Work item process:** **Enate Agentic Agile** *(this template gives you the Feature → Story
      hierarchy the Factory uses)*
 6. **Create project.**
 
-> 📸 **Screenshot:** the Create-project dialog with Advanced expanded — Git + Enate Agile visible.
-> *Capture from: dev.azure.com → Enate Internal → New project → Advanced. Recording ≈ 09:30–10:50.*
-> `docs/images/new-project-setup/04-ado-create-project.png`
+![The ADO Create-project dialog on EnateInternal with Advanced expanded](images/new-project-setup/04-ado-create-project.png)
+*Creating `DCWeatherApp2` in the **EnateInternal** organisation (see the org list on the left),
+with **Advanced** expanded: **Version control = Git**, **Work item process = Enate Agentic
+Agile**.*
 
 > ⚠️ **Gotcha — right org.** Confirm the org switcher says **Enate Internal** before you create.
 > The internal org is deliberately *outside* the SOC 2 boundary and is the correct home for POCs
@@ -262,10 +271,13 @@ The three bands map to the three tools you touch, in order: **GitHub → Azure D
 5. **Create**, then **copy** the token and store it securely — **override** any earlier one you
    had saved.
 
-> 📸 **Screenshot:** the New-Token panel with the Work Items → Read-&-write scope ticked (capture
-> before Create, so the value isn't shown).
-> *Capture from: ADO → User settings → Personal access tokens → New Token. Recording ≈ 10:55–12:25.*
-> `docs/images/new-project-setup/05-ado-pat-scopes.png`
+![The ADO New-Token dialog with Work Items Read & write](images/new-project-setup/05-ado-pat-scopes.png)
+*The **Create a new personal access token** dialog: name it, confirm **Organization =
+EnateInternal**, **Scopes → Custom defined**, and tick **Work Items → Read & write**.*
+
+![The created token in Manage tokens, with Regenerate available](images/new-project-setup/05b-ado-pat-regenerate.png)
+*After **Create**, the token appears under **Manage tokens** (here `DCTok`, Work Items Read &
+write). Selecting it reveals **Regenerate** — the escape hatch if you ever lose the value.*
 
 > ⚠️ **Gotcha — same "shows once" rule** as the GitHub PAT, and the **same fix**: you can
 > **regenerate** any time from this exact screen, which mints a new token automatically. A lost
@@ -283,10 +295,15 @@ access ✓, and PATs on both the repo and the ADO project ✓.** The rest happen
 > still keeping destructive operations gated.
 
 1. In Claude (web), open **Connectors → Configuration → Customize connectors**.
-2. Find the **Azure DevOps — Enate Internal** connector and **Connect** to it.
-   - There are two Azure DevOps connectors. The **factory** one is for delivery; the
-     **Enate Internal** one (the middle option in the recording) is for internal/dummy projects.
-     **Connect the Enate Internal one.**
+2. Find the **Azure DevOps (EnateInternal DevOps Organisation)** connector and **Connect** to it.
+   - There are **two** Azure DevOps connectors in the list. Plain **"Azure DevOps"** is the
+     factory/delivery one; **"Azure DevOps (EnateInternal DevOps Organisation)"** is the one for
+     internal/dummy projects. **Connect the EnateInternal one.**
+
+![The Claude connectors list showing the two Azure DevOps connectors](images/new-project-setup/06a-connectors-list.png)
+*The connectors list. Note the two Azure DevOps entries — plain **Azure DevOps** and **Azure
+DevOps (EnateInternal DevOps Organisation)**. Connect the EnateInternal one (GitHub Integration
+is already connected here too).*
 3. **Approve** the connection when prompted. *Do this promptly* — the approval pop-up
    **times out** if you leave it hanging, and you'll have to start over.
 4. Now set **auto-approve vs ask** per tool. The principle: **auto-approve the read/write
@@ -308,10 +325,10 @@ access ✓, and PATs on both the repo and the ADO project ✓.** The rest happen
 
 5. Close the settings.
 
-> 📸 **Screenshot:** the Customize-connectors list for Azure DevOps — Enate Internal, showing the
-> `bridge`/`wit`/work-item tools set to auto-approve and the delete/pipeline tools left asking.
-> *Capture from: Claude → Connectors → Configuration → Customize connectors. Recording ≈ 17:40–20:00.*
-> `docs/images/new-project-setup/06-connector-permissions.png`
+![The per-tool approval toggles for the ADO connector](images/new-project-setup/06-connector-permissions.png)
+*The per-tool list for the connector — each tool (`Wit work item…`, `Work capacity write`, `Wiki
+upsert page`, `Repo pull request write`, and so on) has its own approve/ask toggles. Work down it
+setting the work-tracking tools to auto-approve and leaving delete/pipeline tools asking.*
 
 > ⚠️ **Gotcha — the tool list is long and the labels look alike.** Go in order and use the
 > prefixes (`bridge…`, `wit…`) as your guide, exactly as narrated. Take extra care around the
@@ -340,10 +357,10 @@ access ✓, and PATs on both the repo and the ADO project ✓.** The rest happen
    `.factory.yml` and confirm the **org** points to **Enate Internal** and the **project** is
    yours.
 
-> 📸 **Screenshot:** the `/init-repo` prompt asking for org/project, and the generated
-> `.factory.yml` afterwards.
-> *Capture from: your Claude session. Recording ≈ 20:00–23:30.*
-> `docs/images/new-project-setup/07-init-repo.png`
+> 📸 **Screenshot (to add):** the `/init-repo` prompt asking for org/project, and the generated
+> `.factory.yml` afterwards. **The source recording cuts off mid-connector-setup (~19:58), so
+> this step isn't captured** — grab it live the next time you run `/init-repo`, and drop it in as
+> `docs/images/new-project-setup/07-init-repo.png`.
 
 > ⚠️ **Gotcha — `.factory.yml` doesn't exist until `/init-repo` runs.** Don't go hunting for it
 > beforehand; it's an *output* of this step. Only tidy/verify its org and project values once
@@ -373,9 +390,9 @@ for the full flow and which skill fires when.
 | 1 | GitHub | Settings → Rules → **Rulesets** → `Protect Main`, Active, target default branch; tick **Restrict deletions**, **Require linear history**, **Require PR before merging**, **Block force pushes** | Also require the **`ci`** status check (Factory standard) |
 | 2 | GitHub | `github.com/apps/claude` → Configure → **Only select repositories** → your repo → Save | App access ≠ PAT — you need both |
 | 3 | GitHub | Settings → **Fine-grained PAT** → repo-scoped → **Contents / Pull requests / Workflows = R/W**, Metadata auto → generate & store | Token shows once; regenerate if missed; never commit/screenshot it |
-| 4 | ADO | **Enate Internal** org → New project → Advanced → **Git** + **Enate Agile** → Create | Right **org** (Internal, not customer); sort access early |
+| 4 | ADO | **Enate Internal** org → New project → Advanced → **Git** + **Enate Agentic Agile** → Create | Right **org** (Internal, not customer); sort access early |
 | 5 | ADO | User settings → **PATs** → New → **Work Items R/W** → create & store | Same "shows once" / regenerate rule |
-| 6 | Claude | Connectors → Customize → connect **ADO Enate Internal** → approve → auto-approve `bridge`/`wit`/work-item/backlog/iteration/wiki, leave delete & pipelines asking | Approve fast (times out); guard delete tools |
+| 6 | Claude | Connectors → Customize → connect **Azure DevOps (EnateInternal DevOps Organisation)** → approve → auto-approve `bridge`/`wit`/work-item/backlog/iteration/wiki, leave delete & pipelines asking | Right connector (EnateInternal, not plain Azure DevOps); approve fast (times out); guard delete tools |
 | 7 | Claude | New session on the repo → `/plugin` add **Enate Cloud skills** → tell it your goal → **`/init-repo`** → org = Enate Internal, project = yours → verify `.factory.yml` | `.factory.yml` is an *output* of this step |
 
 ---
